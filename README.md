@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| PostTrainingQuantization | M01 perception.detection | none (no training) | inference only | pass | 0.589 mean over 2 seeds (range 0.577 - 0.601) |
+| PostTrainingQuantization | M01 perception.detection | none (no training) | inference only | pass | 0.588 mean over 4 seeds (range 0.577 - 0.601) |
 
 ## Method
 
@@ -22,8 +22,10 @@ Paper: Jacob et al., Quantization and Training of Neural Networks for Efficient 
 |---|---|---|---|---|---|---|---|
 | ptq_int8 | 777 | pass | mAP50_FL36_36cls | 0.577 | - -> - | 0.01 | map50_fp32=0.578, drop=0.001, peak_vram_gb=0.270 |
 | ptq_int8_s778 | 778 | pass | mAP50_FL36_36cls | 0.601 | - -> - | 0.01 | map50_fp32=0.607, drop=0.006, peak_vram_gb=0.270 |
+| ptq_int8_s779 | 779 | pass | mAP50_FL36_36cls | 0.584 | - -> - | 0.01 | map50_fp32=0.587, drop=0.003, peak_vram_gb=0.270 |
+| ptq_int8_s780 | 780 | pass | mAP50_FL36_36cls | 0.588 | - -> - | 0.01 | map50_fp32=0.591, drop=0.003, peak_vram_gb=0.270 |
 
-S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
+S verdict rule (S-infer / S-run): loads, runs on every sample with finite output, and the value is at least the job's minimum (stored in `results/<run>/result.json`); nothing is trained.
 
 ## Weights (Release v1.0)
 
@@ -32,7 +34,7 @@ No trained weights for this item; it is applied to the fp32 reference CenterNet 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method ptq --name ptq_int8 --epochs 30 --lr 0.0001 --init $P2_ROOT/results/base_fp32/model.pth

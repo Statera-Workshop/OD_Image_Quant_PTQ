@@ -1,0 +1,53 @@
+{
+  "model": "ptq_int8_s779",
+  "group": "OPT",
+  "stage": "S-run",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.5841611158414833,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": null,
+    "metric_min": 0.2935
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-16 12:41:59",
+  "extra": {
+    "method": "ptq",
+    "args": {
+      "method": "ptq",
+      "name": "ptq_int8_s779",
+      "epochs": 30,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "init": "~/Phase2/results/base_fp32_s779/model.pth",
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "map50_fp32": 0.5870761656373357,
+    "quantized_layers": 32,
+    "calib_images": 256,
+    "drop": 0.0029,
+    "note": "simulated W8A8 per-channel weights, per-tensor activations; no BN folding",
+    "peak_vram_gb": 0.27,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": null,
+  "last10_loss": null,
+  "steps": 0,
+  "gpu_h": 0.005,
+  "end": "2026-12-16 12:42:18"
+}
