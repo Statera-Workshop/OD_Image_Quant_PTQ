@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| PostTrainingQuantization | M01 perception.detection | none (no training) | inference only | pass | 0.593 mean over 6 seeds (range 0.567 - 0.640) |
+| PostTrainingQuantization | M01 perception.detection | none (no training) | inference only | pass | 0.596 mean over 8 seeds (range 0.567 - 0.640) |
 
 ## Method
 
@@ -26,6 +26,8 @@ Paper: Jacob et al., Quantization and Training of Neural Networks for Efficient 
 | ptq_int8_s780 | 780 | pass | mAP50_FL36_36cls | 0.588 | - -> - | 0.01 | map50_fp32=0.591, drop=0.003, peak_vram_gb=0.270 |
 | ptq_int8_s781 | 781 | pass | mAP50_FL36_36cls | 0.640 | - -> - | 0.01 | map50_fp32=0.640, drop=-0.000, peak_vram_gb=0.270 |
 | ptq_int8_s782 | 782 | pass | mAP50_FL36_36cls | 0.567 | - -> - | 0.01 | map50_fp32=0.568, drop=0.001, peak_vram_gb=0.270 |
+| ptq_int8_s783 | 783 | pass | mAP50_FL36_36cls | 0.600 | - -> - | 0.01 | map50_fp32=0.601, drop=0.001, peak_vram_gb=0.270 |
+| ptq_int8_s784 | 784 | pass | mAP50_FL36_36cls | 0.610 | - -> - | 0.01 | map50_fp32=0.605, drop=-0.004, peak_vram_gb=0.270 |
 
 S verdict rule (S-infer / S-run): loads, runs on every sample with finite output, and the value is at least the job's minimum (stored in `results/<run>/result.json`); nothing is trained.
 
